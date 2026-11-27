@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14304d">
+<title>Ujian Semester</title>
+<style>
+:root{--navy:#14304d;--acc:#1c6ea4;--accd:#175a88;--accl:#e8f1f8;--ink:#1f2933;--muted:#627080;--line:#dde3ea;--bg:#f4f6f9;--ok:#2f855a;--warn:#b7791f;--bad:#c53030;--fs:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:var(--ink);min-height:100vh;background:var(--bg)}
+.q,.o{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+header{background:var(--navy);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(16,24,40,.18)}
+header b{font-size:15px;font-weight:650;line-height:1.25;flex:1;min-width:0}
+.bd{display:flex;gap:6px;flex:none}
+.pill{padding:5px 11px;border-radius:8px;font-weight:600;font-size:13px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap;border:1px solid rgba(255,255,255,.2)}
+.pill.bad{background:#fed7d7;color:#822727;border-color:#fed7d7}
+#tm{background:#fff;color:var(--navy);border-color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+#tm.soon{background:#fbd38d;color:#7b341e;border-color:#fbd38d}
+#tm.low{background:var(--bad);color:#fff;border-color:var(--bad)}
+#pgw{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.16)}
+#pgb{display:block;height:100%;width:0;background:#63b3ed;transition:width .35s}
+main{max-width:760px;margin:18px auto;padding:0 12px calc(96px + env(safe-area-inset-bottom))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 6px 16px rgba(16,24,40,.04)}
+.hid{display:none!important}
+.hero{text-align:center;padding:2px 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.logo{width:52px;height:52px;border-radius:14px;background:var(--accl);display:grid;place-items:center;margin:0 auto 12px}
+.sch{margin:0;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.hero h2{margin:4px 0 2px;font-size:22px;font-weight:700;line-height:1.25;color:var(--navy)}
+.hero .hint{margin:0;font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
+input,select{width:100%;padding:12px 14px;border:1.5px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23627080' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+input:focus,select:focus{outline:3px solid #bcd9ee;border-color:var(--acc)}
+select:disabled{background-color:#f1f5f9;color:#94a3b8}
+.btn{padding:12px 18px;border:1.5px solid var(--line);border-radius:10px;font:600 15px inherit;cursor:pointer;background:#fff;color:var(--ink);transition:background .12s,border-color .12s}
+.btn:hover:not(:disabled){background:#f1f5f9;border-color:#c5d0dc}
+.btn:active:not(:disabled){transform:scale(.985)}
+.btn:focus-visible{outline:3px solid #bcd9ee;outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.p{background:var(--acc);border-color:var(--acc);color:#fff}.p:hover:not(:disabled){background:var(--accd);border-color:var(--accd)}
+.s{background:var(--ok);border-color:var(--ok);color:#fff}.s:hover:not(:disabled){background:#276749;border-color:#276749}
+.btn.w{background:#fffaf0;color:#975a16;border-color:#ecc94b}.btn.w:hover:not(:disabled){background:#fefcbf}.btn.w.on{background:#d69e2e;border-color:#d69e2e;color:#fff}
+.blk{width:100%;margin-top:14px}
+.rules{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.rules ol{margin:8px 0 0;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;position:relative;padding-left:30px;margin:9px 0}
+.rules li::before{content:counter(r);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--accl);color:var(--acc);font:700 12px/21px system-ui;text-align:center}
+.tool{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;gap:6px;flex-wrap:wrap;color:var(--navy)}
+.tool .btn{padding:4px 10px;border-radius:8px;font-size:14px}
+.chip{display:inline-block;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;margin-bottom:10px;background:#eef2f6;color:#3b4a5a;border:1px solid var(--line)}
+.q{font-size:var(--fs);line-height:1.65;margin-bottom:16px;white-space:pre-wrap}
+.o{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer;font-size:var(--fs);background:#fff;transition:border-color .12s,background .12s}
+.o:hover{border-color:#b6c4d4;background:#f8fafc}
+.o span{min-width:0;overflow-wrap:anywhere}
+.o i{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 13px system-ui;font-style:normal;background:#eef2f6;color:#3b4a5a}
+.o.sel{border-color:var(--acc);background:var(--accl)}
+.o.sel i{background:var(--acc);color:#fff}
+.o.sel::after{content:"✓";margin-left:auto;color:var(--acc);font-weight:700;padding-left:6px}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:20}
+.bar .btn{flex:1;padding:12px 6px}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.ov.ct{align-items:center;padding:16px;z-index:60}
+.ov.ct .pn{border-radius:14px;max-width:420px}
+.pn{background:#fff;width:100%;max-width:760px;border-radius:16px 16px 0 0;padding:20px;max-height:82vh;overflow:auto}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin:12px 0}
+.g button{height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:700 14px system-ui;cursor:pointer;color:var(--ink)}
+.g .a{background:var(--acc);color:#fff;border-color:var(--acc)}.g .r{background:#d69e2e;color:#fff;border-color:#d69e2e}.g .c{outline:3px solid var(--navy);outline-offset:2px}
+.lg{font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}
+.dt::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);border:1.5px solid var(--c);margin-right:5px;vertical-align:-1px}
+#wm{position:fixed;inset:0;pointer-events:none;z-index:15;background-repeat:repeat}
+#toast{position:fixed;top:0;left:0;right:0;z-index:99;background:var(--bad);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-weight:600;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.3);animation:dn .25s}
+#toast.info{background:var(--navy)}
+#toast .btn{background:#fff;color:var(--ink);border-color:#fff;flex:none;padding:8px 12px}
+@keyframes dn{from{transform:translateY(-100%)}}
+#err{background:var(--bad);color:#fff;padding:8px;font-size:13px;text-align:center}
+.done{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;color:var(--navy)}
+.done h2{margin:0;font-size:21px}
+.sc{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;margin-bottom:8px}
+.ring{--p:0;width:148px;height:148px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),#e2e8f0 0);display:grid;place-items:center;margin:0 auto 10px}
+.ring>div{width:118px;height:118px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center;line-height:1.1}
+.ring b{font-size:44px;color:var(--navy);font-weight:700}.ring span{font-size:12px;color:var(--muted);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+td:first-child{color:var(--muted);width:42%}
+.hint{font-size:12.5px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="err" class="hid"></div>
+<header><b id="ttl">Ujian Semester</b>
+<div class="bd hid" id="bd"><span class="pill" id="xb">Keluar: <span id="xc">0</span>x</span><span class="pill" id="tm">00:00</span></div>
+<div id="pgw" class="hid"><i id="pgb"></i></div></header>
+<div id="toast" class="hid" role="alert"><span id="tx"></span><button class="btn" id="tk">Saya mengerti</button></div>
+<main>
+<section id="sLogin" class="card">
+<div class="hero"><div class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1c6ea4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/></svg></div>
+<p class="sch" id="sch"></p><h2 id="h2"></h2><p class="hint" id="sub"></p></div>
+<div class="rules"><b>Tata tertib</b><ol>
+<li>Waktu mengerjakan <b id="dur">-</b> menit, dihitung dari jam server (mengubah jam perangkat tidak berpengaruh). Ujian dimulai saat terhubung internet; jawaban tersimpan otomatis dan bisa dilanjutkan jika halaman tertutup.</li>
+<li>Berpindah tab atau aplikasi, menutup/memuat ulang halaman, dan menyalin soal dicatat dan dilaporkan ke guru. Pelanggaran yang berulang dapat membuat ujian dikumpulkan otomatis.</li>
+<li>Pilih nama Anda sendiri. Membuka ujian atas nama orang lain tercatat dan dilaporkan ke guru.</li></ol></div>
+<label for="iK">Kelas</label><select id="iK" disabled><option value="">Memuat daftar…</option></select>
+<p class="hint" style="margin:6px 0 0">Hanya kelas yang sudah dibuka guru yang tampil di daftar.</p>
+<label for="iN">Nama</label><select id="iN" disabled><option value="">— Pilih kelas dulu —</option></select>
+<p class="hint hid" id="ie" style="color:var(--bad);font-weight:600;font-size:13.5px"></p>
+<button class="btn p blk" id="bGo" disabled>Mulai ujian</button>
+<button class="btn blk hid" id="bRl">Muat ulang daftar peserta</button></section>
+
+<section id="sExam" class="hid"><div class="card">
+<div class="tool"><span>Soal <span id="cn">1</span> dari <span id="tn">0</span></span>
+<span>Teks <button class="btn" data-f="-2">A-</button> <button class="btn" data-f="0">A</button> <button class="btn" data-f="2">A+</button></span></div>
+<span class="chip hid" id="cp"></span>
+<div class="q" id="qt"></div><div id="ops"></div>
+<button class="btn w blk" id="bFlag">Ragu-ragu</button></div></section>
+
+<section id="sRes" class="card hid"><div class="done"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2f855a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><h2>Ujian selesai</h2></div>
+<div class="sc hid" id="scB"><div class="ring" id="rg"><div><b id="fs">0</b><span>nilai akhir</span></div></div><span id="cs" class="hint" style="font-size:14px"></span></div>
+<p id="sm" style="font-weight:600;text-align:center"></p>
+<table><tr><td>Nama</td><td id="rN"></td></tr><tr><td>Kelas / Absen</td><td id="rK"></td></tr><tr><td>Paket</td><td id="rP"></td></tr><tr><td>Waktu pengerjaan</td><td id="rW"></td></tr><tr><td>Pelanggaran</td><td id="rX"></td></tr><tr><td>Keterangan</td><td id="rM"></td></tr></table>
+<button class="btn p blk hid" id="bRt">Kirim ulang sekarang</button>
+<button class="btn blk hid" id="bBk">Unduh cadangan hasil (.txt)</button>
+<button class="btn blk hid" id="bRs">Peserta baru</button></section>
+</main>
+
+<div id="wm" class="hid" aria-hidden="true"></div>
+<div class="bar hid" id="bar"><button class="btn" id="bPv">‹ Sebelumnya</button><button class="btn" id="bGr">Daftar soal</button><button class="btn p" id="bNx">Berikutnya ›</button></div>
+<div class="ov hid" id="ovG"><div class="pn"><b>Daftar soal</b>
+<div class="lg"><span class="dt" style="--c:#1c6ea4">Dijawab</span><span class="dt" style="--c:#d69e2e">Ragu-ragu</span><span class="dt" style="--c:#dde3ea">Belum</span></div><div class="g" id="gr"></div>
+<button class="btn s blk" id="bFin">Selesai dan kumpulkan</button><button class="btn blk" id="bCl">Kembali ke soal</button></div></div>
+<div class="ov ct hid" id="ovC" role="dialog" aria-modal="true"><div class="pn">
+<p id="cmT" style="margin:0 0 14px;font-weight:600"></p>
+<div style="display:flex;gap:8px"><button class="btn" id="cmN" style="flex:1">Batal</button><button class="btn p" id="cmY" style="flex:1"></button></div></div></div>
+<script>
+(function(){"use strict";
+/* ============ KONFIGURASI (EDIT DI SINI) ============ */
+const EXAM={
+ judul:"Penilaian Akhir Semester Ganjil",mapel:"Proyek IPAS",sekolah:"SMK Negeri 6 Makassar",
+ durasiMenit:60,      // hanya dipakai MODE UJI. Saat terhubung, durasi diambil dari DURASI_MENIT di Apps Script
+ acakSoal:true, acakOpsi:true,
+ maksPelanggaran:5,   // batas pelanggaran (TIDAK ditampilkan ke siswa); lewat batas, ujian dikumpulkan otomatis. 0 = tanpa batas
+ toleransiBlurDetik:3,        // layar kehilangan fokus kurang dari ini (mis. tarik notifikasi) tidak dihitung
+ toleransiMuatUlangDetik:10,  // menutup/memuat ulang halaman kurang dari ini tidak dihitung
+ watermark:true,      // nama + kelas + absen samar di atas soal (melacak foto layar)
+ tampilNilai:true,    // false = siswa tidak melihat nilai
+ urlScript:"https://script.google.com/macros/s/AKfycby1Jx0XLXyjhXqN4Suf_QtTAIxmu6Y1-0fKmDLilodMXLpgUs0YEFFo-SuJerv-5HM-/exec",        // <<< TEMPEL URL Web App Google Apps Script di sini
+ token:"NJnq4-2ZxE0JtJkE",   // sudah sama dengan TOKEN di Apps Script
+ topik:["Makhluk Hidup dan Lingkungannya","Zat dan Perubahannya","Energi dan Perubahannya"],
+ soalPerTopik:10,     // soal 1-10 topik pertama, 11-20 kedua, 21-30 ketiga (urutan asli di BANK)
+ /* Hanya untuk MODE UJI (urlScript kosong). Saat terhubung, daftar peserta diambil dari sheet "Peserta". */
+ pesertaUji:{"X AK 1":[[1,"Siswa Contoh 1"],[2,"Siswa Contoh 2"],[3,"Siswa Contoh 3"]]}
+};
+/* Format soal: {q:"pertanyaan", o:["opsi 1",...]}. Opsi 2-5. KUNCI JAWABAN ada di Apps Script, bukan di sini.
+   Nama paket (11, 22, 33) harus sama dengan KUNCI di Apps Script. */
+const BANK={
+"11":[
+ {q:"Tanaman putri malu menutup daunnya ketika disentuh. Peristiwa ini menunjukkan bahwa makhluk hidup memiliki ciri ...",o:["tumbuh dan berkembang","berkembang biak","peka terhadap rangsangan","membutuhkan makanan","beradaptasi dengan lingkungan"]},
+ {q:"Sebuah mobil dapat bergerak dan mengeluarkan asap dari knalpotnya, tetapi mobil bukan makhluk hidup. Alasan yang paling tepat adalah ...",o:["mobil tidak memerlukan bahan bakar sedikit pun untuk dapat bergerak","mobil terbuat dari logam dan plastik sehingga pasti termasuk benda mati","gerak mobil jauh lebih cepat daripada gerak makhluk hidup mana pun","mobil tidak mengeluarkan zat sisa apa pun ketika sedang bergerak","mobil tidak tumbuh, tidak berkembang biak, dan tidak bermetabolisme"]},
+ {q:"Padi pada ekosistem sawah berperan sebagai produsen karena ...",o:["memakan tumbuhan lain untuk memperoleh energi","menguraikan sisa organisme menjadi zat hara","menyerap zat organik dari organisme yang telah mati","dapat membuat makanan sendiri melalui fotosintesis","memangsa hewan pemakan tumbuhan"]},
+ {q:"Perhatikan rantai makanan di perairan sekitar Pelabuhan Paotere berikut!\nFitoplankton → zooplankton → ikan teri → ikan tongkol\nPernyataan yang tepat tentang rantai makanan tersebut adalah ...",o:["zooplankton berperan sebagai produsen","ikan tongkol berperan sebagai konsumen tingkat II","ikan teri berperan sebagai konsumen tingkat II","fitoplankton berperan sebagai konsumen tingkat I","fitoplankton berperan sebagai pengurai"]},
+ {q:"Kelompok yang seluruhnya termasuk komponen abiotik pada ekosistem pantai adalah ...",o:["pasir, kepiting, dan angin","pasir, air laut, dan cahaya matahari","air laut, ikan, dan suhu","cahaya matahari, rumput laut, dan udara","batu, burung camar, dan garam"]},
+ {q:"Sekelompok siswa membuat mini ekosistem dalam toples kaca tertutup berisi tanah, air, tanaman kecil, dan dua ekor siput. Toples diletakkan di tempat gelap, dan seminggu kemudian tanamannya layu. Komponen abiotik yang paling berpengaruh terhadap layunya tanaman tersebut adalah ...",o:["cahaya matahari","tanah","air","siput","udara di dalam toples"]},
+ {q:"Burung jalak sering hinggap di punggung kerbau untuk memakan kutu yang menempel di tubuhnya. Kerbau terbebas dari kutu, sedangkan burung jalak memperoleh makanan. Interaksi tersebut adalah ...",o:["mutualisme","komensalisme","parasitisme","predasi","kompetisi"]},
+ {q:"Pada musim kemarau, rusa dan sapi di sebuah padang rumput memakan jenis rumput yang sama, sementara jumlah rumput semakin sedikit. Interaksi yang terjadi dan akibat yang paling mungkin adalah ...",o:["mutualisme; kedua populasi saling diuntungkan sehingga jumlahnya meningkat","predasi; rusa memangsa sapi sehingga populasi sapi menurun","komensalisme; sapi diuntungkan sedangkan rusa tidak terpengaruh","parasitisme; rumput menjadi inang yang dirugikan oleh kedua hewan tersebut","kompetisi; sebagian populasi kekurangan makanan sehingga jumlahnya dapat menurun"]},
+ {q:"Sebagian hutan mangrove di pesisir ditebang untuk dijadikan tambak. Dampak jangka panjang yang paling mungkin terjadi adalah ...",o:["populasi ikan meningkat karena perairan semakin luas","tidak ada dampak karena mangrove tidak berhubungan dengan hewan laut","suhu dan salinitas pesisir menjadi stabil","abrasi meningkat dan tempat berkembang biak ikan serta udang berkurang","populasi kepiting bakau bertambah karena makanannya melimpah"]},
+ {q:"Sungai yang melintasi permukiman padat tercemar limbah detergen dan sampah plastik. Langkah paling tepat dan berkelanjutan untuk mengatasinya adalah ...",o:["membuang limbah pada malam hari agar tidak terlihat oleh warga sekitar","menambahkan pewangi ke aliran sungai agar bau limbah tersamarkan","menimbun sampah plastik di tepi sungai agar tertutup tanah","mengolah limbah cair di IPAL komunal serta memilah dan mendaur ulang sampah","mengalirkan seluruh limbah ke laut agar sungai menjadi bersih"]},
+ {q:"Susunan partikel yang rapat tetapi tidak teratur, dengan partikel yang dapat bergeser satu sama lain, terdapat pada ...",o:["batu es","sirup di dalam gelas","uap air","garam kristal","batang besi"]},
+ {q:"Perhatikan tiga zat berikut: emas, air, dan udara. Berdasarkan komposisinya, ketiga zat tersebut berturut-turut tergolong ...",o:["senyawa, unsur, dan campuran","unsur, senyawa, dan campuran","campuran, unsur, dan senyawa","unsur, campuran, dan senyawa","senyawa, campuran, dan unsur"]},
+ {q:"Berikut ini yang merupakan sifat kimia zat adalah ...",o:["besi mudah berkarat jika terkena udara lembap","gula larut dalam air","alkohol mudah menguap","tembaga dapat menghantarkan listrik","es mencair pada suhu 0 °C"]},
+ {q:"Seorang siswa mengukur sebuah balok kayu dengan mistar dan memperoleh panjang 12 cm, lebar 5 cm, dan tinggi 4 cm. Volume balok kayu tersebut adalah ...",o:["21 cm³","60 cm³","240 cm³","480 cm³","2.400 cm³"]},
+ {q:"Peristiwa berikut yang termasuk perubahan kimia adalah ...",o:["es batu mencair","garam larut dalam air","kapur barus menyublim","kaca pecah menjadi serpihan","kayu terbakar menjadi arang dan abu"]},
+ {q:"Ikan segar di Pasar Terong dibiarkan di tempat terbuka seharian tanpa es, lalu berbau busuk. Perubahan yang terjadi dan penyebabnya adalah ...",o:["perubahan fisika karena wujud daging ikan berubah akibat panas","perubahan fisika karena ikan hanya kehilangan sebagian kadar airnya","perubahan kimia saja karena daging ikan terkena sinar matahari","perubahan biologi dan kimia karena bakteri menguraikan protein menjadi zat berbau","perubahan biologi saja karena daging ikan tumbuh dan berkembang"]},
+ {q:"Perhatikan dua peristiwa berikut!\n(1) Kapur barus di dalam lemari mengecil lalu habis.\n(2) Susu segar yang disimpan di luar lemari es menggumpal dan berbau asam.\nJenis perubahan pada peristiwa (1) dan (2) berturut-turut adalah ...",o:["fisika dan biologi","kimia dan fisika","fisika dan fisika","biologi dan fisika","biologi dan kimia"]},
+ {q:"Sebuah pagar besi di tepi Pantai Losari dibiarkan tanpa dicat selama beberapa bulan. Prediksi perubahan yang paling mungkin terjadi dan penyebabnya adalah ...",o:["pagar berkarat karena besi meleleh oleh panas matahari; perubahan fisika","pagar berkarat karena besi bereaksi dengan oksigen dan uap air; perubahan kimia","pagar berubah warna karena besi tumbuh dan berkembang; perubahan biologi","pagar tidak berubah karena besi tidak dapat bereaksi dengan zat lain","pagar menyusut karena besi menguap perlahan; perubahan fisika"]},
+ {q:"Pada kaleng thinner di sebuah bengkel terdapat simbol berupa gambar api. Simbol tersebut menunjukkan bahwa thinner bersifat ...",o:["korosif","beracun","mudah terbakar","radioaktif","berbahaya bagi lingkungan"]},
+ {q:"Sebuah bengkel kendaraan menghasilkan oli bekas dalam jumlah banyak. Pengelolaan oli bekas yang paling tepat adalah ...",o:["menyiramkannya ke saluran air di belakang bengkel agar cepat hilang","mencampurnya dengan air lalu menyiramkannya ke tanah di sekitar bengkel","membakarnya di lahan terbuka agar cepat habis dan tidak memenuhi tempat","menimbunnya di halaman belakang bengkel agar tidak terlihat pelanggan","menampung di wadah tertutup berlabel lalu menyerahkan ke pengelola limbah B3 berizin"]},
+ {q:"Buah kelapa yang masih menggantung di pohon memiliki energi potensial karena ...",o:["kecepatannya terhadap permukaan tanah","suhunya yang lebih tinggi daripada udara","kandungan zat kimia di dalam buahnya","kedudukannya yang tinggi dari permukaan tanah","adanya aliran angin di sekitarnya"]},
+ {q:"Sebuah batu bermassa 2 kg berada di atas atap setinggi 5 m dari permukaan tanah. Jika percepatan gravitasi 10 m/s², energi potensial batu tersebut adalah ...",o:["10 J","20 J","50 J","100 J","200 J"]},
+ {q:"Seorang atlet angkat besi mengangkat barbel dari lantai hingga setinggi dada. Hubungan energi dan usaha yang tepat pada peristiwa tersebut adalah ...",o:["usaha yang dilakukan atlet mengurangi energi potensial barbel","usaha atlet berubah seluruhnya menjadi energi kinetik barbel yang diam","usaha yang dilakukan atlet menambah energi potensial barbel sebesar usaha tersebut","usaha atlet tidak berkaitan dengan perubahan energi barbel","energi potensial barbel bertambah lebih besar daripada usaha atlet"]},
+ {q:"Sebuah bola bermassa 0,4 kg bergerak dengan kecepatan 5 m/s. Energi kinetik bola tersebut adalah ...",o:["2 J","5 J","10 J","20 J","50 J"]},
+ {q:"Minyak mentah diolah menjadi bensin, minyak tanah, dan solar melalui proses ... yang memanfaatkan perbedaan ...",o:["filtrasi; ukuran partikel","kristalisasi; kelarutan","sublimasi; titik beku","sentrifugasi; massa jenis","destilasi bertingkat; titik didih"]},
+ {q:"Pada PLTU batu bara, energi dari batu bara diubah menjadi energi listrik. Urutan perubahan energi yang tepat adalah ...",o:["kimia → listrik → gerak → kalor","kalor → kimia → gerak → listrik","kimia → kalor → gerak → listrik","gerak → kalor → kimia → listrik","kimia → gerak → kalor → listrik"]},
+ {q:"Pembangkit yang mengubah cahaya matahari langsung menjadi energi listrik adalah ...",o:["sel surya (fotovoltaik)","PLTMH","PLTB","pembangkit biogas","PLTU batu bara"]},
+ {q:"Sebuah desa di dataran tinggi memiliki sungai berarus deras sepanjang tahun dengan ketinggian jatuh air yang memadai. Di desa tersebut angin berembus lemah dan langit sering mendung. Pembangkit listrik yang paling tepat dibangun adalah ...",o:["PLTMH","PLTB","pembangkit listrik tenaga surya","PLTU batu bara","pembangkit biogas dari kotoran ternak"]},
+ {q:"Sebuah senter menyala ketika baterainya digunakan. Perubahan energi yang terjadi pada senter tersebut adalah ...",o:["listrik → kimia → cahaya","kimia → listrik → cahaya","cahaya → listrik → kimia","kalor → listrik → cahaya","kimia → kalor → gerak"]},
+ {q:"Dalam sebuah praktikum, bola dijatuhkan dari ketinggian 2 m (gesekan udara diabaikan). Prediksi yang tepat tentang perubahan energi bola adalah ...",o:["energi kinetik berkurang dan energi potensial bertambah selama bola jatuh ke lantai","energi potensial tetap karena massa bola tidak berubah selama bola jatuh","energi kinetik tetap nol karena bola hanya dijatuhkan tanpa dilempar","energi potensial dan energi kinetik sama-sama bertambah selama bola jatuh","energi potensial berubah menjadi energi kinetik, dengan energi kinetik maksimum di lantai"]}
+],
+"22":[
+ {q:"Biji kacang hijau yang direndam lalu ditanam beberapa hari berubah menjadi kecambah yang makin panjang dan memiliki daun baru. Peristiwa ini menunjukkan ciri makhluk hidup berupa ...",o:["tumbuh dan berkembang","bereproduksi","beradaptasi","bernapas","peka terhadap rangsangan"]},
+ {q:"Api unggun dapat membesar, membutuhkan kayu dan oksigen, serta menyebar ke sekitarnya, tetapi api bukan makhluk hidup. Alasan yang paling tepat adalah ...",o:["api tidak tersusun atas sel dan tidak melakukan metabolisme maupun reproduksi","api tidak memiliki bentuk yang tetap","api bergerak hanya karena tiupan angin","api tidak pernah ditemukan di alam bebas","api tidak dapat padam sehingga tidak mengalami kematian"]},
+ {q:"Jamur tiram yang tumbuh pada batang kayu lapuk berperan sebagai ...",o:["produsen","konsumen tingkat I","konsumen tingkat II","konsumen puncak","dekomposer (pengurai)"]},
+ {q:"Perhatikan rantai makanan di sawah berikut!\nPadi → belalang → katak → ular → elang\nOrganisme yang berperan sebagai konsumen tingkat III dan produsen berturut-turut adalah ...",o:["katak dan padi","elang dan padi","ular dan padi","ular dan belalang","katak dan belalang"]},
+ {q:"Salinitas, pH tanah, dan intensitas cahaya termasuk ...",o:["faktor biotik yang memengaruhi kehidupan organisme","produsen dalam rantai makanan","komunitas pada suatu ekosistem","populasi pada suatu habitat","faktor abiotik yang memengaruhi kehidupan organisme"]},
+ {q:"Siswa mencatat hasil pengamatan di kebun sekolah: suhu udara 30 °C, kelembapan 80%, cacing tanah, jamur, rumput teki, dan batu kerikil. Pengelompokan yang benar adalah ...",o:["abiotik: suhu, cacing tanah, batu kerikil; biotik: kelembapan, jamur, rumput teki","abiotik: suhu, kelembapan, batu kerikil; biotik: cacing tanah, jamur, rumput teki","abiotik: kelembapan, jamur, batu kerikil; biotik: suhu, cacing tanah, rumput teki","abiotik: suhu, kelembapan, rumput teki; biotik: cacing tanah, jamur, batu kerikil","abiotik: cacing tanah, jamur, rumput teki; biotik: suhu, kelembapan, batu kerikil"]},
+ {q:"Benalu tumbuh menempel pada pohon mangga dan menyerap air serta zat hara dari pohon tersebut sehingga pohon mangga menjadi kering. Interaksi yang terjadi adalah ...",o:["mutualisme","komensalisme","predasi","parasitisme","kompetisi"]},
+ {q:"Dalam jaring makanan di sawah, tikus memakan padi, sedangkan ular dan elang sama-sama memakan tikus. Elang juga memakan ular. Interaksi antara elang dan ular adalah ...",o:["kompetisi saja","predasi saja","mutualisme sekaligus predasi","komensalisme sekaligus kompetisi","predasi sekaligus kompetisi"]},
+ {q:"Petani menyemprotkan pestisida secara berlebihan di sawah sehingga banyak laba-laba dan katak, yang merupakan pemangsa alami hama, ikut mati. Prediksi yang paling tepat adalah ...",o:["populasi hama meningkat sehingga tanaman padi lebih mudah rusak","populasi hama menurun drastis sehingga panen selalu melimpah","rantai makanan di sawah tidak mengalami perubahan","jumlah produsen berkurang tetapi populasi hama tetap","populasi laba-laba dan katak meningkat karena makanannya melimpah"]},
+ {q:"Tumpukan sampah organik dan plastik menggunung di sebuah pasar tradisional, menimbulkan bau, dan mencemari saluran air. Langkah penanganan yang paling tepat adalah ...",o:["memilah sampah, mengolah sampah organik menjadi kompos, dan mendaur ulang plastik","membakar seluruh sampah di tempat terbuka","membuang sampah ke selokan agar hanyut terbawa air","mengumpulkan sampah di satu tempat tanpa diolah","menyemprot sampah dengan pengharum ruangan"]},
+ {q:"Zat yang partikelnya bergerak bebas, berjauhan, dan mengisi seluruh ruang wadahnya adalah ...",o:["minyak goreng dalam botol","gas oksigen dalam tabung","potongan kayu","batu es","sirup dalam gelas"]},
+ {q:"Suatu zat dipanaskan sehingga terurai menjadi dua zat lain yang sifatnya berbeda dengan zat awal. Zat awal tersebut tergolong ...",o:["unsur","campuran homogen","senyawa","campuran heterogen","koloid"]},
+ {q:"Peristiwa berikut yang menunjukkan sifat fisis zat adalah ...",o:["kayu terbakar menghasilkan abu","besi bereaksi dengan oksigen membentuk karat","susu yang dibiarkan lama menjadi asam","perak berubah menghitam jika terkena belerang","minyak goreng mengapung di atas air"]},
+ {q:"Sebuah batu dimasukkan ke dalam gelas ukur yang berisi air setinggi 50 mL. Permukaan air naik menjadi 80 mL. Volume batu tersebut adalah ...",o:["1,6 mL","30 mL","50 mL","80 mL","130 mL"]},
+ {q:"Peristiwa berikut yang merupakan perubahan biologi adalah ...",o:["lilin meleleh saat dipanaskan","singkong berubah menjadi tape karena ragi","paku berkarat di udara lembap","gula larut dalam teh panas","air laut menguap saat dijemur"]},
+ {q:"Perhatikan tiga peristiwa berikut!\n(1) Es batu mencair di udara terbuka.\n(2) Paku besi berkarat di udara lembap.\n(3) Buah pisang membusuk karena jamur.\nJenis perubahan pada peristiwa (1), (2), dan (3) berturut-turut adalah ...",o:["kimia, fisika, biologi","fisika, biologi, kimia","biologi, kimia, fisika","kimia, biologi, fisika","fisika, kimia, biologi"]},
+ {q:"Perhatikan dua peristiwa berikut!\n(1) Beras ditanak menjadi nasi.\n(2) Nasi dibiarkan di udara terbuka selama dua hari hingga basi dan berlendir.\nJenis perubahan pada peristiwa (1) dan (2) berturut-turut adalah ...",o:["kimia dan biologi","fisika dan biologi","kimia dan fisika","biologi dan kimia","fisika dan kimia"]},
+ {q:"Air laut dialirkan ke petak tambak garam dan dibiarkan terkena sinar matahari hingga seluruh airnya habis. Prediksi yang paling tepat tentang hasil dan jenis perubahannya adalah ...",o:["tidak ada yang tersisa; perubahan kimia karena air berubah menjadi gas","garam ikut menguap bersama air; perubahan fisika karena garam menjadi gas","gula terbentuk; perubahan kimia karena terbentuk zat baru","kristal garam tertinggal; perubahan fisika karena tidak terbentuk zat baru","garam berubah menjadi air; perubahan biologi karena makhluk hidup bekerja"]},
+ {q:"Cairan pembersih kamar mandi yang tertetes di lantai semen membuat permukaannya mengelupas. Pada kemasannya tertera simbol tangan yang terkena tetesan cairan. Sifat bahaya cairan tersebut adalah ...",o:["korosif","mudah meledak","mudah terbakar","radioaktif","berbahaya bagi lingkungan"]},
+ {q:"Seorang petani akan menyemprotkan pestisida cair ke tanamannya. Tindakan keselamatan yang paling tepat adalah ...",o:["menyemprot tanpa alat pelindung agar gerakan lebih leluasa","menyemprot dengan menghadap arah datangnya angin","mencampur beberapa jenis pestisida sekaligus agar lebih ampuh","membuang sisa pestisida ke parit dekat sawah","memakai sarung tangan, masker, dan kacamata, serta bekerja di tempat berventilasi baik"]},
+ {q:"Faktor yang memengaruhi besar energi kinetik suatu benda adalah ...",o:["massa dan ketinggian benda","ketinggian dan percepatan gravitasi","warna dan massa benda","massa dan kecepatan benda","volume dan suhu benda"]},
+ {q:"Sebuah buah kelapa bermassa 1,5 kg menggantung di pohon pada ketinggian 8 m dari tanah (g = 10 m/s²). Energi potensial buah kelapa tersebut adalah ...",o:["12 J","15 J","80 J","120 J","1.200 J"]},
+ {q:"Sebuah troli belanja yang semula diam didorong sehingga bergerak makin cepat. Pernyataan yang tepat tentang hubungan energi dan usaha pada peristiwa tersebut adalah ...",o:["usaha yang dilakukan pendorong mengurangi energi kinetik troli","energi kinetik troli bertambah tanpa ada usaha yang dilakukan","usaha yang dilakukan pendorong menambah energi kinetik troli","usaha pendorong hanya menambah massa troli","usaha pendorong tidak berkaitan dengan perubahan energi troli"]},
+ {q:"Seorang pengendara bersepeda dengan massa total (pengendara dan sepeda) 60 kg melaju dengan kecepatan 4 m/s. Energi kinetik pengendara dan sepeda tersebut adalah ...",o:["120 J","240 J","480 J","960 J","1.920 J"]},
+ {q:"Pada menara destilasi bertingkat, fraksi minyak bumi yang keluar paling atas karena titik didihnya paling rendah adalah ...",o:["bensin","gas (LPG)","minyak tanah","solar","aspal"]},
+ {q:"Batu bara dengan kadar karbon dan nilai kalor paling tinggi adalah ...",o:["gambut","lignit","sub-bituminus","antrasit","bituminus"]},
+ {q:"Prinsip kerja PLTMH adalah ...",o:["cahaya matahari mengenai panel semikonduktor","angin memutar baling-baling yang tersambung generator","aliran air memutar turbin yang tersambung dengan generator","gas metana dibakar untuk memutar turbin","uap hasil pembakaran batu bara memutar turbin"]},
+ {q:"Sebuah wilayah pesisir terbuka memiliki angin yang berembus cukup kencang sepanjang tahun, sedangkan tidak ada sungai berarus deras. Pembangkit listrik terbarukan yang paling cocok dibangun adalah ...",o:["PLTMH","PLTB (tenaga angin)","pembangkit biogas","pembangkit tenaga panas bumi","pembangkit tenaga pasang surut"]},
+ {q:"Kipas angin listrik yang sedang menyala mengalami perubahan energi utama berupa ...",o:["listrik menjadi cahaya, dengan sebagian energi terbuang sebagai gerak","kimia menjadi listrik, dengan sebagian energi terbuang sebagai bunyi","listrik menjadi gerak, dengan sebagian energi terbuang sebagai kalor","gerak menjadi listrik, dengan sebagian energi terbuang sebagai cahaya","kalor menjadi gerak, dengan sebagian energi terbuang sebagai listrik"]},
+ {q:"Sebuah bandul sederhana dilepaskan dari titik tertinggi A dan berayun melewati titik terendah B (gesekan diabaikan). Prediksi yang tepat tentang energi bandul di titik B adalah ...",o:["energi kinetik minimum dan energi potensial maksimum","energi kinetik dan energi potensial sama-sama maksimum","energi kinetik dan energi potensial sama-sama nol","energi kinetik maksimum dan energi potensial minimum","energi kinetik nol dan energi potensial tetap seperti di A"]}
+],
+"33":[
+ {q:"Pohon mangga berbunga, lalu bunganya berubah menjadi buah yang berisi biji. Peristiwa tersebut menunjukkan ciri makhluk hidup berupa ...",o:["tumbuh","berkembang biak (reproduksi)","beradaptasi","bernapas","peka terhadap rangsangan"]},
+ {q:"Kristal garam yang direndam dalam larutan garam jenuh dapat bertambah besar, tetapi kristal bukan makhluk hidup. Alasan yang paling tepat adalah ...",o:["ukuran kristal garam terlalu kecil sehingga tidak dapat disebut makhluk hidup","kristal garam tidak mengandung zat apa pun sehingga dianggap benda mati","bentuk kristal yang beraturan menandakan bahwa kristal adalah benda mati","ukurannya bertambah karena zat menumpuk dari luar, bukan karena pembelahan dan metabolisme sel","kristal garam tidak dapat larut dalam air sehingga tidak mungkin hidup"]},
+ {q:"Kelompok makhluk hidup yang seluruhnya berperan sebagai konsumen tingkat I adalah ...",o:["padi, rumput, dan kangkung","ular, elang, dan singa","jamur, bakteri, dan cacing tanah","belalang, kelinci, dan sapi","katak, ular, dan burung hantu"]},
+ {q:"Perhatikan rantai makanan di kebun jagung berikut!\nJagung → ulat → burung kecil → ular → elang\nOrganisme yang menempati tingkat trofik ketiga adalah ...",o:["burung kecil","jagung","ulat","ular","elang"]},
+ {q:"Pernyataan yang benar tentang komponen biotik adalah ...",o:["mencakup semua makhluk hidup, seperti tumbuhan, hewan, jamur, dan bakteri","mencakup tanah, air, udara, dan cahaya yang ada di sekitar makhluk hidup","hanya terdiri atas hewan dan manusia yang hidup di dalam suatu ekosistem","tidak dipengaruhi oleh komponen abiotik yang berada di sekitarnya","hanya terdiri atas produsen dan konsumen tanpa melibatkan pengurai"]},
+ {q:"Di sebuah kolam terdapat ikan, eceng gondok, lumpur, air, cahaya matahari, dan bakteri. Jumlah komponen abiotik dan biotik di kolam tersebut berturut-turut adalah ...",o:["2 dan 4","4 dan 2","1 dan 5","3 dan 3","5 dan 1"]},
+ {q:"Anggrek menempel pada batang pohon besar agar memperoleh cahaya matahari yang lebih banyak. Pohon tersebut tidak dirugikan maupun diuntungkan. Interaksi yang terjadi adalah ...",o:["mutualisme","parasitisme","predasi","kompetisi","komensalisme"]},
+ {q:"Pasangan jenis interaksi dan contoh yang sesuai adalah ...",o:["parasitisme – ikan remora dengan hiu","mutualisme – bakteri Rhizobium dengan akar tanaman kacang-kacangan","komensalisme – kutu dengan kucing","predasi – lebah dengan bunga","kompetisi – ulat dengan daun yang dimakannya"]},
+ {q:"Akibat kemarau panjang, sebuah danau menyusut dan eceng gondok tumbuh sangat banyak hingga menutupi seluruh permukaan air. Prediksi dampaknya adalah ...",o:["kadar oksigen terlarut meningkat sehingga ikan bertambah banyak","kadar oksigen terlarut menurun sehingga banyak ikan mati","cahaya yang sampai ke dasar danau bertambah banyak","jumlah plankton meningkat karena cahaya melimpah","keseimbangan ekosistem danau tetap terjaga"]},
+ {q:"Udara di sekitar sekolah di tepi jalan raya dipenuhi asap kendaraan sehingga siswa sering batuk. Solusi paling tepat untuk mengatasinya adalah ...",o:["menutup jendela kelas sepanjang hari selama jam pelajaran berlangsung","menyemprotkan pengharum ruangan di halaman agar asap tidak tercium","menambah jumlah kendaraan agar jalan raya menjadi lebih ramai","menebang pohon di sekitar sekolah agar jarak pandang lebih luas","menanam pohon penyerap polutan serta mengurangi emisi melalui uji emisi dan transportasi umum"]},
+ {q:"Zat yang partikelnya tersusun rapat dan teratur, hanya bergetar di tempatnya, serta memiliki bentuk dan volume tetap adalah ...",o:["air minum","balok es","uap air","minyak goreng","udara"]},
+ {q:"Kelompok bahan yang seluruhnya merupakan campuran homogen adalah ...",o:["air dan minyak, pasir dan air, serta tanah","larutan gula, air dan minyak, serta udara bersih","larutan gula, udara bersih, dan kuningan","garam dan kerikil, kuningan, serta udara bersih","sirup, pasir dan air, serta kuningan"]},
+ {q:"Sifat kimia suatu zat ditunjukkan oleh ...",o:["kemampuannya bereaksi membentuk zat baru","kemampuannya menghantarkan panas","warna dan bau zat tersebut","kekerasan dan kelenturannya","perubahan wujud saat dipanaskan"]},
+ {q:"Massa sebuah gelas kosong yang diukur dengan neraca adalah 120 g. Setelah diisi minyak goreng, massa gelas beserta minyaknya menjadi 420 g. Massa minyak goreng tersebut adalah ...",o:["3,5 g","120 g","300 g","420 g","540 g"]},
+ {q:"Ciri utama perubahan fisika adalah ...",o:["terbentuk zat baru dengan sifat yang berbeda","selalu disertai terbentuknya gas dan bau","selalu menghasilkan endapan","selalu disertai perubahan warna","tidak terbentuk zat baru"]},
+ {q:"Seorang nelayan menjemur ikan asin di bawah sinar matahari. Sebagian ikan yang tidak kering sempurna disimpan di wadah tertutup dan beberapa hari kemudian berjamur. Perubahan yang terjadi saat penjemuran dan saat berjamur berturut-turut adalah ...",o:["kimia dan fisika","biologi dan fisika","fisika dan biologi","fisika dan fisika","kimia dan kimia"]},
+ {q:"Perhatikan tiga peristiwa berikut!\n(1) Kertas dibakar hingga menjadi abu.\n(2) Kertas disobek menjadi potongan kecil.\n(3) Biji jagung tumbuh menjadi kecambah.\nJenis perubahan pada peristiwa (1), (2), dan (3) berturut-turut adalah ...",o:["kimia, fisika, biologi","fisika, kimia, biologi","kimia, biologi, fisika","biologi, fisika, kimia","fisika, biologi, kimia"]},
+ {q:"Kulit buah dan sisa sayuran ditimbun dalam lubang tanah, lalu dibiarkan selama beberapa bulan. Prediksi yang paling tepat tentang perubahan bahan tersebut adalah ...",o:["tetap sama seperti semula karena tertutup tanah; tidak ada perubahan","menjadi pasir karena mengeras; perubahan fisika","menguap seluruhnya karena panas; perubahan fisika","menjadi logam karena bereaksi dengan tanah; perubahan kimia","menjadi kompos karena diuraikan mikroorganisme; perubahan biologi"]},
+ {q:"Berikut ini yang seluruhnya termasuk contoh B3 rumah tangga adalah ...",o:["kardus bekas, kulit pisang, dan daun kering","botol kaca, kertas koran, dan botol plastik","air galon, gula pasir, dan garam","baterai bekas, obat nyamuk semprot, dan cairan pemutih","sisa nasi, tulang ikan, dan kulit telur"]},
+ {q:"Gudang sekolah menyimpan cairan mudah terbakar dan larutan asam kuat. Cara penyimpanan yang paling aman adalah ...",o:["dipisahkan, disimpan di tempat sejuk berventilasi dalam wadah tertutup berlabel","dicampur dalam satu rak agar lebih mudah ditemukan saat dibutuhkan","diletakkan dekat sumber panas agar tidak membeku saat musim hujan","dipindahkan ke botol minuman bekas agar hemat tempat penyimpanan","disimpan dalam wadah terbuka agar uapnya dapat keluar dengan bebas"]},
+ {q:"Energi potensial gravitasi suatu benda dipengaruhi oleh ...",o:["massa dan kecepatan benda","kecepatan dan waktu tempuh benda","suhu dan massa benda","gaya dan waktu kerja","massa, percepatan gravitasi, dan ketinggian benda"]},
+ {q:"Sebuah buku bermassa 0,5 kg diletakkan di rak setinggi 2 m dari lantai (g = 10 m/s²). Energi potensial buku tersebut adalah ...",o:["1 J","5 J","10 J","20 J","100 J"]},
+ {q:"Seseorang mendorong lemari dengan gaya 200 N hingga berkeringat, tetapi lemari tidak bergeser sedikit pun. Pernyataan yang tepat adalah ...",o:["usaha yang dilakukan 200 J karena gaya yang diberikan 200 N","usaha yang dilakukan besar karena orang tersebut berkeringat","usaha yang dilakukan sama dengan energi potensial lemari","usaha yang dilakukan sama dengan massa lemari dikali gravitasi","usaha fisika yang dilakukan sama dengan nol karena tidak ada perpindahan"]},
+ {q:"Sebuah benda bermassa 3 kg meluncur dengan kecepatan 6 m/s. Energi kinetik benda tersebut adalah ...",o:["9 J","18 J","54 J","108 J","216 J"]},
+ {q:"Minyak mentah diolah di kilang minyak melalui destilasi bertingkat. Pernyataan yang benar tentang proses tersebut adalah ...",o:["fraksi dengan titik didih tinggi keluar di bagian atas menara","fraksi dengan titik didih lebih rendah naik dan keluar di bagian atas menara","semua fraksi keluar pada ketinggian yang sama","fraksi dipisahkan menggunakan saringan berpori","pemisahan terjadi pada suhu ruang tanpa pemanasan"]},
+ {q:"Pembakaran batu bara pada PLTU menghasilkan asap yang mengandung abu dan gas SO₂. Upaya yang paling tepat untuk mengurangi dampaknya adalah ...",o:["menambah tinggi cerobong agar asap tersebar lebih jauh","membuang abu sisa pembakaran ke sungai","menambah jumlah batu bara yang dibakar","memasang penyaring pada cerobong dan menambah porsi energi terbarukan","menutup cerobong agar asap tidak keluar"]},
+ {q:"Biogas dihasilkan dari ...",o:["fermentasi kotoran ternak oleh bakteri tanpa oksigen","pembakaran batu bara di dalam tungku","penyulingan minyak mentah bertingkat","elektrolisis air laut dengan arus listrik","penyaringan air limbah menggunakan pasir"]},
+ {q:"Sebuah peternakan sapi memiliki banyak kotoran ternak yang belum dimanfaatkan dan menimbulkan bau. Pemanfaatan yang paling tepat untuk menghasilkan energi adalah ...",o:["membakarnya langsung di lahan terbuka","mengolahnya di digester menjadi biogas untuk memasak","membuangnya ke sungai terdekat","memasangnya sebagai pengganti panel surya","memakainya untuk memutar turbin angin"]},
+ {q:"Dinamo sepeda yang menyentuh roda dapat menyalakan lampu sepeda ketika sepeda dikayuh. Perubahan energi yang terjadi adalah ...",o:["listrik → gerak → cahaya","cahaya → listrik → gerak","kimia → gerak → cahaya","gerak → listrik → cahaya","kalor → listrik → cahaya"]},
+ {q:"Sebuah mobil mainan meluncur menuruni lintasan miring, lalu bergerak di lantai datar hingga akhirnya berhenti. Setelah mobil berhenti, sebagian besar energi mekaniknya berubah menjadi ...",o:["energi listrik di dalam lantai","energi kimia pada roda mobil","energi kalor akibat gesekan dengan lantai","energi cahaya pada lintasan","tidak ada karena energi hilang begitu saja"]}
+]
+};
+/* ============ SISTEM ============ */
+const L="ABCDE",KEY="ujs_state_v3",HKEY="ujs_hb",DKEY="ujs_dev";
+const $=id=>document.getElementById(id);
+let S=null,tick=null,syncT=null,fs=16,lastLeave=0,lastTick=0,off=0,RO={},bt=0;
+function err(m){const e=$("err");e.textContent=m;e.classList.remove("hid")}
+window.addEventListener("error",e=>err("Kendala teknis: "+e.message+". Muat ulang halaman."));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function devId(){try{let v=localStorage.getItem(DKEY);if(!v){v=Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem(DKEY,v)}return v}catch(e){return"tanpa-storage"}}
+const DEV=devId();
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const fmt=ms=>{ms=Math.max(0,ms);const t=Math.floor(ms/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+function dl(name,text,type){try{const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);return true}catch(e){return false}}
+function view(id){["sLogin","sExam","sRes"].forEach(x=>$(x).classList.toggle("hid",x!==id));
+ const ex=id==="sExam";$("bd").classList.toggle("hid",!ex);$("pgw").classList.toggle("hid",!ex);$("bar").classList.toggle("hid",!ex);$("wm").classList.toggle("hid",!(ex&&EXAM.watermark))}
+const showErr=(m,info)=>{const e=$("ie");e.textContent=m;e.style.color=info?"var(--navy)":"var(--bad)";e.classList.remove("hid")};
+const hideErr=()=>$("ie").classList.add("hid");
+
+/* Dialog konfirmasi buatan sendiri (confirm() bawaan membuat layar kehilangan fokus dan terhitung pelanggaran) */
+function ask(msg,okLabel,fn){$("cmT").textContent=msg;$("cmY").textContent=okLabel;$("ovC").classList.remove("hid");
+ $("cmY").onclick=()=>{$("ovC").classList.add("hid");fn()};$("cmN").onclick=()=>$("ovC").classList.add("hid")}
+
+/* Jam server: now() = jam perangkat + selisih terhadap server. Mengubah jam perangkat tidak mengubah sisa waktu. */
+const now=()=>Date.now()+off;
+function sync(){const t0=Date.now();return api("ping").then(r=>{if(r&&r.ok&&r.now){off=r.now-(t0+Date.now())/2;if(S){S.off=off;save()}}}).catch(()=>{})}
+
+/* Komunikasi server. Tanpa urlScript = MODE UJI (simulasi lokal). */
+const post=o=>{if(!EXAM.urlScript)return Promise.reject(new Error("URL belum diisi"));return fetch(EXAM.urlScript,{method:"POST",body:JSON.stringify(Object.assign({token:EXAM.token},o))}).then(r=>r.json())};
+function api(type,o){
+ if(EXAM.urlScript)return post(Object.assign({type:type},o||{}));
+ if(type==="roster")return Promise.resolve({ok:true,durasi:EXAM.durasiMenit,kelas:EXAM.pesertaUji,now:Date.now()});
+ if(type==="ping")return Promise.resolve({ok:true,now:Date.now()});
+ if(type==="start"){const ks=Object.keys(BANK),p=(EXAM.pesertaUji[o.kelas]||[]).find(x=>x[0]===+o.absen);
+  if(!p)return Promise.resolve({ok:false,fatal:true,msg:"Peserta tidak ditemukan"});
+  const t=Date.now();return Promise.resolve({ok:true,now:t,mulai:t,durasi:EXAM.durasiMenit,paket:ks[(p[0]-1)%ks.length],nama:p[1],kelas:o.kelas,absen:p[0]})}
+ return Promise.resolve({ok:true})}
+
+/* Dropdown kelas dan nama */
+function loadRoster(){
+ const k=$("iK"),n=$("iN"),g=$("bGo"),rl=$("bRl");
+ k.disabled=n.disabled=g.disabled=true;rl.classList.add("hid");hideErr();
+ k.innerHTML='<option value="">Memuat daftar…</option>';
+ return api("roster").then(r=>{
+  if(!r||!r.ok||!r.kelas)throw new Error(r&&r.msg||"respon tidak valid");
+  RO=r.kelas;if(r.durasi){EXAM.durasiMenit=r.durasi;$("dur").textContent=r.durasi}
+  const ks=Object.keys(RO);
+  if(!ks.length){k.innerHTML='<option value="">Belum ada kelas dibuka</option>';showErr("Belum ada kelas yang dibuka. Tunggu arahan guru, lalu tekan tombol di bawah.",1);rl.classList.remove("hid");return}
+  k.innerHTML="";const o0=document.createElement("option");o0.value="";o0.textContent="— Pilih kelas —";k.appendChild(o0);
+  ks.forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=x;k.appendChild(o)});
+  n.innerHTML='<option value="">— Pilih kelas dulu —</option>';k.disabled=false;g.disabled=false;
+ }).catch(e=>{k.innerHTML='<option value="">Gagal memuat</option>';showErr("Daftar peserta gagal dimuat ("+e.message+"). Periksa internet.");rl.classList.remove("hid")})}
+$("bRl").onclick=loadRoster;
+$("iK").onchange=()=>{const n=$("iN"),l=RO[$("iK").value]||[];hideErr();n.innerHTML="";
+ const o0=document.createElement("option");o0.value="";o0.textContent=l.length?"— Pilih nama —":"— Pilih kelas dulu —";n.appendChild(o0);
+ l.forEach(x=>{const o=document.createElement("option");o.value=x[0];o.textContent=x[0]+". "+x[1];n.appendChild(o)});n.disabled=!l.length};
+$("iN").onchange=hideErr;
+
+/* Mulai: server memvalidasi peserta, menentukan paket, dan mencatat waktu mulai (jam server) */
+$("bGo").onclick=function(){
+ const k=$("iK").value,a=parseInt($("iN").value,10),b=$("bGo");
+ if(!k||!(a>0)){showErr("Pilih kelas dan nama Anda.");return}
+ hideErr();b.disabled=true;b.textContent="Menghubungi server…";const t0=Date.now();
+ const reset=()=>{b.disabled=false;b.textContent="Mulai ujian"};
+ api("start",{kelas:k,absen:a,dev:DEV}).then(r=>{
+  reset();
+  if(!r||!r.ok){showErr(r&&r.msg||"Gagal memulai ujian. Coba lagi.");return}
+  const bank=BANK[r.paket]||[];
+  if(!bank.length){showErr("Soal paket "+r.paket+" belum tersedia di HTML. Hubungi guru.");return}
+  off=r.now-(t0+Date.now())/2;
+  let qs=bank.map((x,i)=>({q:x.q,oi:i,ans:null,ragu:false,o:(EXAM.acakOpsi?shuf:v=>v)(x.o.map((t,j)=>({t:t,L:L[j]})))}));
+  if(EXAM.acakSoal)qs=shuf(qs);
+  S={nama:r.nama,kelas:r.kelas,absen:r.absen,paket:r.paket,qs:qs,cur:0,start:r.mulai,end:r.mulai+r.durasi*60000,dur:r.durasi,off:off,exit:0,fin:false,res:null,sent:false,log:[]};
+  save();run()
+ }).catch(e=>{reset();showErr("Tidak dapat terhubung ke server ("+e.message+"). Periksa internet lalu coba lagi.")})};
+
+function run(){view("sExam");$("tn").textContent=S.qs.length;$("xc").textContent=S.exit;$("xb").classList.toggle("bad",S.exit>0);wm();draw();
+ clearInterval(tick);clearInterval(syncT);lastTick=Date.now();
+ const upd=()=>{const w=Date.now();if(Math.abs(w-lastTick-500)>3000)sync();lastTick=w;  // lonjakan jam / perangkat tidur: sinkron ulang
+  try{localStorage.setItem(HKEY,String(w))}catch(e){}
+  const r=S.end-now();$("tm").textContent=fmt(r);$("tm").classList.toggle("soon",r<=300000&&r>60000);$("tm").classList.toggle("low",r<=60000);
+  if(r<=300000&&r>60000&&!S.w5){S.w5=1;save();notif("Sisa waktu kurang dari 5 menit.",1)}
+  if(r<=60000&&r>0&&!S.w1){S.w1=1;save();notif("Sisa waktu 1 menit. Periksa kembali jawaban Anda.",1)}
+  if(r<=0)finish("Waktu habis")};
+ upd();tick=setInterval(upd,500);syncT=setInterval(sync,180000)}
+function wm(){const w=$("wm");if(!EXAM.watermark||!S)return;
+ const t=(S.nama+" · "+S.kelas+" / "+S.absen).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220"><text x="210" y="110" text-anchor="middle" transform="rotate(-25 210 110)" font-family="sans-serif" font-size="13" font-weight="700" fill="#14213d" fill-opacity=".11">'+t+'</text></svg>';
+ w.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")'}
+function prog(){const n=S.qs.length,a=S.qs.filter(q=>q.ans!==null).length;$("pgb").style.width=(n?a/n*100:0)+"%";$("bGr").textContent="Daftar ("+a+"/"+n+")"}
+function draw(){const q=S.qs[S.cur],n=S.qs.length;$("cn").textContent=S.cur+1;$("qt").textContent=q.q;
+ const tp=EXAM.topik&&EXAM.topik[Math.floor(q.oi/EXAM.soalPerTopik)],cp=$("cp");
+ if(tp){cp.textContent=tp;cp.className="chip"}else cp.className="chip hid";
+ const w=$("ops");w.innerHTML="";
+ q.o.forEach((o,i)=>{const d=document.createElement("div");d.className="o"+(q.ans===i?" sel":"");d.innerHTML="<i>"+L[i]+"</i><span></span>";d.children[1].textContent=o.t;d.onclick=()=>{q.ans=i;save();draw()};w.appendChild(d)});
+ $("bFlag").classList.toggle("on",q.ragu);$("bFlag").textContent=q.ragu?"Ditandai ragu-ragu":"Ragu-ragu";
+ $("bPv").disabled=S.cur===0;$("bPv").style.opacity=S.cur===0?.4:1;
+ const last=S.cur===n-1;$("bNx").textContent=last?"Selesai ✓":"Berikutnya ›";$("bNx").className="btn "+(last?"s":"p");prog()}
+$("bFlag").onclick=()=>{const q=S.qs[S.cur];q.ragu=!q.ragu;save();draw()};
+const go=i=>{S.cur=i;save();draw();try{window.scrollTo(0,0)}catch(e){}};
+$("bPv").onclick=()=>S.cur>0&&go(S.cur-1);
+$("bNx").onclick=()=>S.cur<S.qs.length-1?go(S.cur+1):openGrid();
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{const d=+b.dataset.f;fs=d?Math.min(24,Math.max(13,fs+d)):16;document.documentElement.style.setProperty("--fs",fs+"px")});
+function openGrid(){const g=$("gr");g.innerHTML="";S.qs.forEach((q,i)=>{const b=document.createElement("button");b.textContent=i+1;b.className=(q.ragu?"r":q.ans!==null?"a":"")+(i===S.cur?" c":"");b.onclick=()=>{go(i);$("ovG").classList.add("hid")};g.appendChild(b)});$("ovG").classList.remove("hid")}
+$("bGr").onclick=openGrid;$("bCl").onclick=()=>$("ovG").classList.add("hid");
+$("bFin").onclick=()=>{const u=S.qs.filter(q=>q.ans===null).length;
+ ask(u?"Masih ada "+u+" soal belum dijawab. Tetap kumpulkan?":"Yakin mengumpulkan ujian sekarang?","Ya, kumpulkan",()=>{$("ovG").classList.add("hid");finish("")})};
+
+/* Pengawas, notifikasi, pengiriman */
+let smsg="",sending=false;
+function notif(t,info){$("tx").textContent=t;$("toast").classList.toggle("info",!!info);$("tk").textContent=info?"OK":"Saya mengerti";$("toast").classList.remove("hid");try{navigator.vibrate&&navigator.vibrate(info?[120]:[200,100,200])}catch(e){}clearTimeout(notif.h);notif.h=setTimeout(()=>$("toast").classList.add("hid"),info?8000:20000)}
+$("tk").onclick=()=>$("toast").classList.add("hid");
+function leave(j){if(!S||S.fin||$("sExam").classList.contains("hid"))return;const w=Date.now();if(w-lastLeave<1500)return;lastLeave=w;
+ const t=now()-S.start;S.exit++;S.log.push(j+" @"+fmt(t));save();$("xc").textContent=S.exit;$("xb").classList.add("bad");const mx=EXAM.maksPelanggaran;
+ notif("PELANGGARAN ke-"+S.exit+": "+j+". "+(mx&&S.exit>=mx?"Ujian dikumpulkan otomatis. ":"")+"Dicatat dan dilaporkan ke guru.");
+ post({type:"log",kelas:S.kelas,absen:S.absen,paket:S.paket,n:S.exit,jenis:j,t:fmt(t)}).catch(()=>{});
+ if(mx&&S.exit>=mx)finish("Dikumpulkan otomatis: batas pelanggaran")}
+/* Pindah tab/aplikasi: langsung dihitung. Kehilangan fokus: dihitung hanya jika berlangsung lebih dari toleransi. */
+document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(bt);leave("Pindah tab / keluar aplikasi")}else sync()});
+window.addEventListener("blur",()=>{clearTimeout(bt);bt=setTimeout(()=>{if(!document.hidden&&!document.hasFocus())leave("Layar ujian kehilangan fokus")},EXAM.toleransiBlurDetik*1000)});
+window.addEventListener("focus",()=>clearTimeout(bt));
+window.addEventListener("online",sync);
+["copy","cut","contextmenu"].forEach(t=>document.addEventListener(t,e=>{if(S&&!S.fin){e.preventDefault();leave("Mencoba menyalin / klik kanan")}}));
+window.addEventListener("beforeunload",e=>{if(S&&!S.fin){e.preventDefault();e.returnValue=""}});
+
+function finish(note){if(!S||S.fin)return;S.fin=true;clearInterval(tick);clearInterval(syncT);$("toast").classList.add("hid");
+ const l=new Array(S.qs.length).fill("-");S.qs.forEach(q=>{if(q.ans!==null)l[q.oi]=q.o[q.ans].L});
+ S.res={ms:Math.min(now()-S.start,S.dur*60000),ts:new Date(now()).toISOString(),note:note,jw:l.join("")};save();result();send(1)}
+const pay=()=>({type:"submit",nama:S.nama,kelas:S.kelas,absen:S.absen,paket:S.paket,dev:DEV,jw:S.res.jw,exit:S.exit,log:S.log.join("; "),ms:S.res.ms,ts:S.res.ts,note:S.res.note});
+function result(){view("sRes");$("rN").textContent=S.nama;$("rK").textContent=S.kelas+" / "+S.absen;$("rP").textContent=S.paket;$("rW").textContent=fmt(S.res.ms);$("rX").textContent=S.exit+" kali";$("rM").textContent=S.res.note||"-";stat()}
+function stat(){const r=S.res,ok=S.sent;$("sm").textContent=ok?"✓ Hasil sudah terkirim ke guru.":(smsg||"Mengirim hasil… jangan tutup halaman ini.");$("sm").style.color=ok?"var(--ok)":"var(--warn)";
+ $("scB").classList.toggle("hid",!(ok&&EXAM.tampilNilai&&r.nilai!=null));
+ if(ok&&r.nilai!=null){$("fs").textContent=r.nilai;$("rg").style.setProperty("--p",r.nilai);$("cs").textContent="Benar "+r.benar+" dari "+r.total+" soal"}
+ $("bRt").classList.toggle("hid",ok);$("bBk").classList.toggle("hid",ok);$("bRs").classList.toggle("hid",!ok)}
+function send(first){if(S.sent||sending)return;
+ if(!EXAM.urlScript){smsg="MODE UJI: URL Google Sheets belum diisi, hasil belum terkirim. Unduh cadangan di bawah.";stat();return}
+ sending=true;smsg="";stat();
+ setTimeout(()=>post(pay()).then(r=>{sending=false;if(r&&r.ok){S.sent=true;Object.assign(S.res,{nilai:r.nilai,benar:r.benar,total:r.total});save();stat()}else if(r&&r.fatal){smsg="Ditolak server: "+r.msg+". Hubungi guru.";stat()}else throw new Error(r&&r.msg||"respon tidak valid")}).catch(e=>{sending=false;smsg="Belum terkirim ("+e.message+"). Mencoba lagi otomatis, atau unduh cadangan.";stat();setTimeout(()=>send(),8000)}),first?Math.random()*4000:0)}
+$("bRt").onclick=()=>{smsg="";send()};
+$("bBk").onclick=()=>dl("Cadangan_"+S.nama.replace(/[^a-zA-Z0-9]+/g,"_")+"_"+S.absen+".txt",JSON.stringify(pay()),"text/plain;charset=utf-8");
+$("bRs").onclick=()=>ask("Hapus sesi ini untuk peserta baru?","Ya, hapus",()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(HKEY)}catch(e){}location.reload()});
+
+/* Init */
+document.title=EXAM.judul;$("ttl").textContent=EXAM.judul;$("h2").textContent=EXAM.judul;$("sch").textContent=EXAM.sekolah;$("sub").textContent=EXAM.mapel;
+$("dur").textContent=EXAM.urlScript?"-":EXAM.durasiMenit;
+if(!EXAM.urlScript)$("sub").textContent+=" (MODE UJI: URL Google Sheets belum diisi)";
+let saved=null;
+try{const v=localStorage.getItem(KEY);if(v){const o=JSON.parse(v);if(o&&o.qs)saved=o}}catch(e){}
+if(saved){
+ S=saved;off=S.off||0;
+ if(S.fin){result();send()}
+ else{
+  let gap=0;try{gap=Date.now()-(+localStorage.getItem(HKEY)||Date.now())}catch(e){}
+  $("bGo").disabled=true;$("bGo").textContent="Memulihkan sesi…";
+  Promise.race([sync(),new Promise(r=>setTimeout(r,4000))]).then(()=>{   // sinkron jam server dulu (maks. 4 dtk)
+   if(now()>=S.end)finish("Waktu habis");
+   else{run();if(gap>EXAM.toleransiMuatUlangDetik*1000)leave("Halaman ditutup / dimuat ulang ("+Math.round(gap/1000)+" dtk)")}
+  })}
+}else loadRoster();
+})();
+</script></body></html>
